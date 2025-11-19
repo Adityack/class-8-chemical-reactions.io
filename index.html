@@ -1,0 +1,685 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Beaker, 
+  Flame, 
+  Atom, 
+  RefreshCw, 
+  CheckCircle, 
+  XCircle, 
+  ArrowRight, 
+  FlaskConical, 
+  Droplets, 
+  Thermometer, 
+  BookOpen, 
+  Microscope 
+} from 'lucide-react';
+
+// --- COMPONENT: NAVIGATION ---
+const Navigation = ({ activeTab, setActiveTab }) => {
+  const tabs = [
+    { id: 'intro', label: 'Basics', icon: <Atom size={20} /> },
+    { id: 'types', label: 'Reaction Types', icon: <RefreshCw size={20} /> },
+    { id: 'lab', label: 'Virtual Lab', icon: <FlaskConical size={20} /> },
+    { id: 'oxides', label: 'Oxides & Litmus', icon: <Droplets size={20} /> },
+    { id: 'quiz', label: 'Chapter Quiz', icon: <CheckCircle size={20} /> },
+  ];
+
+  return (
+    <div className="bg-indigo-900 text-white p-4 shadow-lg flex flex-col md:flex-row justify-between items-center sticky top-0 z-50">
+      <div className="flex items-center gap-2 mb-4 md:mb-0">
+        <Microscope className="text-yellow-400" size={32} />
+        <h1 className="text-2xl font-bold tracking-wider">Chem<span className="text-yellow-400">Wiz</span> Class 8</h1>
+      </div>
+      <div className="flex gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-hide">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all whitespace-nowrap ${
+              activeTab === tab.id 
+                ? 'bg-yellow-400 text-indigo-900 font-bold shadow-md transform scale-105' 
+                : 'bg-indigo-800 hover:bg-indigo-700 text-indigo-100'
+            }`}
+          >
+            {tab.icon}
+            {tab.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+// --- COMPONENT: INTRO SECTION ---
+const IntroSection = () => {
+  return (
+    <div className="p-6 max-w-4xl mx-auto animate-fadeIn">
+      <h2 className="text-3xl font-bold text-indigo-900 mb-6 text-center">What is a Chemical Reaction?</h2>
+      
+      <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="bg-white p-6 rounded-xl shadow-lg border-l-4 border-yellow-400">
+          <p className="text-lg text-gray-700 leading-relaxed">
+            A <span className="font-bold text-indigo-600">Chemical Reaction</span> involves the breaking of existing bonds and the formation of new bonds. It often involves the absorption or release of energy (heat or light).
+          </p>
+          <div className="mt-6 flex justify-center space-x-8 text-center">
+            <div className="bg-blue-100 p-4 rounded-lg">
+              <span className="block text-2xl font-bold text-blue-700">Reactants</span>
+              <span className="text-sm text-gray-600">Materials that combine</span>
+            </div>
+            <div className="flex items-center text-gray-400">
+              <ArrowRight size={32} />
+            </div>
+            <div className="bg-green-100 p-4 rounded-lg">
+              <span className="block text-2xl font-bold text-green-700">Products</span>
+              <span className="text-sm text-gray-600">New materials formed</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-gradient-to-br from-purple-100 to-indigo-100 p-6 rounded-xl shadow-inner flex flex-col items-center justify-center h-64 relative overflow-hidden">
+          <div className="absolute top-2 right-2 text-xs text-gray-500 bg-white px-2 py-1 rounded opacity-70">Animation</div>
+          {/* Simple Atom Animation */}
+          <div className="flex items-center justify-center gap-4">
+            <div className="flex flex-col items-center animate-bounce" style={{ animationDuration: '2s' }}>
+              <div className="w-12 h-12 rounded-full bg-red-500 flex items-center justify-center text-white font-bold shadow-lg">A</div>
+            </div>
+            <div className="text-2xl font-bold text-gray-600">+</div>
+            <div className="flex flex-col items-center animate-bounce" style={{ animationDuration: '2s', animationDelay: '0.5s' }}>
+              <div className="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold shadow-lg">B</div>
+            </div>
+            <ArrowRight className="text-gray-600" size={24} />
+            <div className="flex items-center animate-pulse">
+              <div className="w-12 h-12 rounded-l-full bg-red-500 flex items-center justify-center text-white font-bold border-r border-red-600 shadow-lg">A</div>
+              <div className="w-12 h-12 rounded-r-full bg-blue-500 flex items-center justify-center text-white font-bold shadow-lg">B</div>
+            </div>
+          </div>
+          <p className="mt-4 font-mono text-indigo-800 font-bold bg-white px-4 py-1 rounded-full shadow">A + B → AB</p>
+          <p className="text-sm text-gray-500 mt-2">New bonds are formed!</p>
+        </div>
+      </div>
+
+      <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="bg-red-50 p-4 rounded-lg border border-red-100">
+          <h3 className="font-bold text-red-700 flex items-center gap-2"><Flame size={16} /> Heat & Light</h3>
+          <p className="text-sm text-gray-600">Often released (Exothermic) or absorbed (Endothermic).</p>
+        </div>
+        <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
+          <h3 className="font-bold text-blue-700 flex items-center gap-2"><RefreshCw size={16} /> Change of State</h3>
+          <p className="text-sm text-gray-600">Solids might turn into gases, or liquids might form precipitates.</p>
+        </div>
+        <div className="bg-green-50 p-4 rounded-lg border border-green-100">
+          <h3 className="font-bold text-green-700 flex items-center gap-2"><Beaker size={16} /> Color Change</h3>
+          <p className="text-sm text-gray-600">Substances often change color, indicating a new product.</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- COMPONENT: REACTION TYPES ---
+const ReactionTypes = () => {
+  const [selectedType, setSelectedType] = useState(0);
+
+  const types = [
+    {
+      title: "Combination",
+      formula: "A + B → AB",
+      desc: "Two simpler reactants combine to form a single product.",
+      example: "2Mg + O₂ → 2MgO",
+      details: "Magnesium burns with dazzling white light to form Magnesium Oxide (White ash).",
+      color: "bg-green-100 border-green-500 text-green-800",
+      animation: (
+        <div className="flex items-center justify-center h-32">
+          <div className="w-8 h-8 bg-gray-800 rounded-full text-white flex items-center justify-center mr-2 animate-bounce">C</div>
+          <div className="text-xl mr-2">+</div>
+          <div className="flex mr-4 animate-bounce" style={{animationDelay: '0.2s'}}>
+            <div className="w-8 h-8 bg-red-500 rounded-full text-white flex items-center justify-center">O</div>
+            <div className="w-8 h-8 bg-red-500 rounded-full text-white flex items-center justify-center -ml-2">O</div>
+          </div>
+          <ArrowRight className="mx-2" />
+          <div className="flex animate-pulse">
+            <div className="w-8 h-8 bg-gray-800 rounded-full text-white flex items-center justify-center">C</div>
+            <div className="w-8 h-8 bg-red-500 rounded-full text-white flex items-center justify-center -ml-2">O</div>
+            <div className="w-8 h-8 bg-red-500 rounded-full text-white flex items-center justify-center -ml-2">O</div>
+          </div>
+          <span className="ml-2 font-bold text-gray-600">CO₂</span>
+        </div>
+      )
+    },
+    {
+      title: "Decomposition",
+      formula: "AB → A + B",
+      desc: "A single compound breaks down into two or more simpler substances, often by heat.",
+      example: "CaCO₃ → CaO + CO₂",
+      details: "Limestone heats up to form Quicklime and Carbon Dioxide gas.",
+      color: "bg-red-100 border-red-500 text-red-800",
+      animation: (
+        <div className="flex items-center justify-center h-32">
+          <div className="flex mr-4 relative">
+            <div className="w-10 h-10 bg-blue-600 rounded-l-lg text-white flex items-center justify-center z-10">A</div>
+            <div className="w-10 h-10 bg-green-600 rounded-r-lg text-white flex items-center justify-center">B</div>
+            <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-red-500 animate-pulse"><Flame size={20}/></div>
+          </div>
+          <ArrowRight className="mx-4" />
+          <div className="w-10 h-10 bg-blue-600 rounded-full text-white flex items-center justify-center mr-2 animate-bounce">A</div>
+          <div className="text-xl mr-2">+</div>
+          <div className="w-10 h-10 bg-green-600 rounded-full text-white flex items-center justify-center animate-bounce" style={{animationDelay: '0.2s'}}>B</div>
+        </div>
+      )
+    },
+    {
+      title: "Displacement",
+      formula: "A + BC → AC + B",
+      desc: "A more reactive element displaces a less reactive element from its compound.",
+      example: "Fe + CuSO₄ → FeSO₄ + Cu",
+      details: "Iron nail in Copper Sulphate turns solution green (Iron Sulphate) and copper deposits on nail.",
+      color: "bg-blue-100 border-blue-500 text-blue-800",
+      animation: (
+        <div className="flex items-center justify-center h-32">
+          <div className="w-10 h-10 bg-gray-500 rounded-md text-white flex items-center justify-center mr-2 font-bold border-2 border-gray-700">Fe</div>
+          <div className="text-xl mr-2">+</div>
+          <div className="flex items-center mr-4 bg-blue-200 px-2 py-1 rounded border border-blue-400">
+            <span className="text-blue-800 font-bold">Cu</span>SO₄
+          </div>
+          <ArrowRight className="mx-2" />
+          <div className="flex items-center mr-2 bg-green-200 px-2 py-1 rounded border border-green-400 animate-pulse">
+            <span className="text-green-800 font-bold">Fe</span>SO₄
+          </div>
+          <div className="text-xl mr-2">+</div>
+          <div className="w-10 h-10 bg-orange-400 rounded-full text-white flex items-center justify-center font-bold border-2 border-orange-600 animate-bounce">Cu</div>
+        </div>
+      )
+    },
+    {
+      title: "Double Decomposition",
+      formula: "AB + CD → AD + CB",
+      desc: "Exchange of ions between two compounds to form two new compounds.",
+      example: "AgNO₃ + NaCl → AgCl↓ + NaNO₃",
+      details: "Silver Nitrate and Sodium Chloride form a white precipitate of Silver Chloride.",
+      color: "bg-purple-100 border-purple-500 text-purple-800",
+      animation: (
+        <div className="flex items-center justify-center h-32">
+          <div className="flex flex-col items-center mx-2">
+            <div className="flex space-x-1">
+              <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-xs">Ag</div>
+              <div className="w-8 h-8 bg-yellow-200 rounded-full flex items-center justify-center text-xs">NO3</div>
+            </div>
+          </div>
+          <div className="text-xl">+</div>
+          <div className="flex flex-col items-center mx-2">
+            <div className="flex space-x-1">
+              <div className="w-8 h-8 bg-blue-300 rounded-full flex items-center justify-center text-xs">Na</div>
+              <div className="w-8 h-8 bg-green-200 rounded-full flex items-center justify-center text-xs">Cl</div>
+            </div>
+          </div>
+          <ArrowRight className="mx-2" />
+          <div className="flex flex-col items-center mx-2">
+            <div className="flex space-x-1 bg-white p-1 rounded shadow animate-bounce">
+              <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-xs font-bold">Ag</div>
+              <div className="w-8 h-8 bg-green-200 rounded-full flex items-center justify-center text-xs font-bold">Cl</div>
+            </div>
+            <span className="text-xs text-gray-500">Precipitate (↓)</span>
+          </div>
+          <div className="text-xl">+</div>
+          <div className="flex flex-col items-center mx-2">
+             <div className="flex space-x-1">
+              <div className="w-8 h-8 bg-blue-300 rounded-full flex items-center justify-center text-xs">Na</div>
+              <div className="w-8 h-8 bg-yellow-200 rounded-full flex items-center justify-center text-xs">NO3</div>
+            </div>
+          </div>
+        </div>
+      )
+    }
+  ];
+
+  return (
+    <div className="max-w-5xl mx-auto p-6">
+      <h2 className="text-3xl font-bold text-center text-indigo-900 mb-8">Types of Chemical Reactions</h2>
+      <div className="grid md:grid-cols-4 gap-4 mb-8">
+        {types.map((type, index) => (
+          <button
+            key={index}
+            onClick={() => setSelectedType(index)}
+            className={`p-4 rounded-lg border-2 transition-all ${
+              selectedType === index 
+              ? `${type.color.split(' ')[1]} bg-white shadow-lg transform -translate-y-1` 
+              : 'bg-gray-50 border-gray-200 hover:bg-gray-100'
+            }`}
+          >
+            <div className="font-bold text-lg mb-1">{type.title}</div>
+            <div className="text-xs text-gray-500">{type.formula}</div>
+          </button>
+        ))}
+      </div>
+
+      <div className={`rounded-2xl p-8 shadow-xl border-t-8 transition-all duration-500 ${types[selectedType].color.replace('text', 'border').split(' ')[1]} bg-white`}>
+        <div className="grid md:grid-cols-2 gap-8">
+          <div>
+            <h3 className={`text-3xl font-bold mb-4 ${types[selectedType].color.split(' ')[2]}`}>{types[selectedType].title}</h3>
+            <p className="text-lg text-gray-700 mb-6">{types[selectedType].desc}</p>
+            <div className="bg-gray-100 p-4 rounded-lg border-l-4 border-gray-500">
+              <span className="block text-sm font-bold text-gray-500 uppercase tracking-wider">Example</span>
+              <code className="text-xl font-mono block my-2 text-indigo-900">{types[selectedType].example}</code>
+              <p className="text-sm text-gray-600 mt-2 italic">{types[selectedType].details}</p>
+            </div>
+          </div>
+          <div className="bg-gray-50 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center p-4">
+            {types[selectedType].animation}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- COMPONENT: VIRTUAL LAB (DISPLACEMENT) ---
+const VirtualLab = () => {
+  const [step, setStep] = useState('start'); // start, active, complete
+  const [timer, setTimer] = useState(0);
+
+  useEffect(() => {
+    let interval;
+    if (step === 'active') {
+      interval = setInterval(() => {
+        setTimer((prev) => {
+          if (prev >= 100) {
+            setStep('complete');
+            return 100;
+          }
+          return prev + 1;
+        });
+      }, 50);
+    }
+    return () => clearInterval(interval);
+  }, [step]);
+
+  const resetLab = () => {
+    setStep('start');
+    setTimer(0);
+  };
+
+  const getLiquidColor = () => {
+    // Interpolate from Blue (CuSO4) to Green (FeSO4)
+    // Blue: rgb(59, 130, 246) -> Green: rgb(34, 197, 94)
+    if (step === 'start') return 'bg-blue-500';
+    if (step === 'complete') return 'bg-green-500';
+    // Simple opacity simulation for transition
+    return `bg-gradient-to-b from-blue-500 to-green-500 opacity-90`; 
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto p-6">
+      <h2 className="text-3xl font-bold text-center text-indigo-900 mb-2">Displacement Reaction Lab</h2>
+      <p className="text-center text-gray-600 mb-8">Experiment: Iron Nail in Copper Sulphate Solution</p>
+
+      <div className="grid md:grid-cols-2 gap-12 items-center">
+        {/* Visual Simulation Area */}
+        <div className="bg-white p-8 rounded-xl shadow-2xl border border-gray-200 relative h-80 flex justify-center items-end">
+          
+          {/* Beaker */}
+          <div className="relative w-40 h-56 border-4 border-gray-300 border-t-0 rounded-b-xl overflow-hidden bg-white z-10">
+             {/* Liquid */}
+            <div 
+              className={`absolute bottom-0 left-0 right-0 h-40 transition-colors duration-[5000ms] ease-in-out opacity-80 ${
+                step === 'start' ? 'bg-blue-500' : (step === 'complete' ? 'bg-green-500' : 'bg-blue-400')
+              }`}
+              style={{
+                 filter: step === 'active' ? `hue-rotate(-${timer}deg)` : 'none'
+              }}
+            >
+              <div className="absolute top-0 left-0 right-0 h-4 bg-white opacity-30 animate-pulse"></div>
+              {/* Bubbles */}
+              {step === 'active' && (
+                <>
+                  <div className="absolute bottom-0 left-1/4 w-2 h-2 bg-white rounded-full animate-ping"></div>
+                  <div className="absolute bottom-4 right-1/3 w-1 h-1 bg-white rounded-full animate-ping" style={{animationDelay: '0.5s'}}></div>
+                </>
+              )}
+            </div>
+
+            {/* Nail */}
+            <div 
+              className={`absolute left-1/2 transform -translate-x-1/2 w-2 h-24 transition-all duration-1000 ${
+                step === 'start' ? '-top-40' : 'bottom-4'
+              } ${step === 'complete' ? 'bg-orange-700' : 'bg-gray-600'}`}
+            >
+              {/* Thread holding the nail */}
+              <div className="absolute -top-20 left-1/2 w-0.5 h-20 bg-gray-900"></div>
+              {step === 'complete' && (
+                 <div className="absolute inset-0 border-2 border-dashed border-orange-400 opacity-50"></div>
+              )}
+            </div>
+          </div>
+
+          {/* Labels */}
+          <div className="absolute top-4 left-4 bg-gray-100 p-2 rounded shadow text-xs">
+            <div className="flex items-center gap-2 mb-1">
+              <div className={`w-3 h-3 rounded-full ${step === 'complete' ? 'bg-green-500' : 'bg-blue-500'}`}></div>
+              <span>{step === 'complete' ? 'Iron Sulphate (Green)' : 'Copper Sulphate (Blue)'}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className={`w-3 h-3 rounded-full ${step === 'complete' ? 'bg-orange-700' : 'bg-gray-600'}`}></div>
+              <span>{step === 'complete' ? 'Copper on Nail' : 'Iron Nail (Fe)'}</span>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Controls & Explanation */}
+        <div className="space-y-6">
+          <div className="bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-400">
+            <h3 className="font-bold text-yellow-800">Objective</h3>
+            <p className="text-sm text-yellow-900">Observe what happens when a reactive metal (Iron) is placed in a salt solution of a less reactive metal (Copper).</p>
+          </div>
+
+          <div className="text-center">
+            {step === 'start' && (
+              <button 
+                onClick={() => setStep('active')}
+                className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition-all flex items-center gap-2 mx-auto"
+              >
+                <ArrowRight /> Drop Iron Nail
+              </button>
+            )}
+            {step === 'active' && (
+              <div className="text-indigo-600 font-bold animate-pulse">
+                Reaction in progress... {timer}%
+              </div>
+            )}
+            {step === 'complete' && (
+              <button 
+                onClick={resetLab}
+                className="bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-8 rounded-full shadow-lg flex items-center gap-2 mx-auto"
+              >
+                <RefreshCw /> Reset Experiment
+              </button>
+            )}
+          </div>
+
+          {step === 'complete' && (
+            <div className="bg-green-50 p-4 rounded-lg border border-green-200 animate-fadeIn">
+              <h4 className="font-bold text-green-800 mb-2">Conclusion:</h4>
+              <p className="text-sm text-gray-700">
+                Iron is <span className="font-bold">more reactive</span> than Copper. It displaces Copper from Copper Sulphate solution.
+              </p>
+              <div className="mt-2 font-mono bg-white p-2 rounded border border-green-300 text-center text-sm">
+                Fe (Grey) + CuSO₄ (Blue) → FeSO₄ (Green) + Cu (Reddish-Brown)
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- COMPONENT: OXIDES & LITMUS ---
+const OxidesLab = () => {
+  const [activeTest, setActiveTest] = useState(null); // 'acid' or 'base'
+  const [litmusColor, setLitmusColor] = useState('red'); // 'red' or 'blue' (the paper color being held)
+  const [result, setResult] = useState(null); // null, 'no-change', 'changed'
+
+  const handleTest = (beakerType) => {
+    setResult(null);
+    setActiveTest(beakerType);
+    
+    setTimeout(() => {
+      if (beakerType === 'acid') {
+        // Acidic Oxide (SO2) turns Blue Litmus Red
+        if (litmusColor === 'blue') setResult('changed');
+        else setResult('no-change');
+      } else {
+        // Basic Oxide (NaOH/Metallic) turns Red Litmus Blue
+        if (litmusColor === 'red') setResult('changed');
+        else setResult('no-change');
+      }
+    }, 1000);
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto p-6">
+      <h2 className="text-3xl font-bold text-center text-indigo-900 mb-6">Oxides & Litmus Test</h2>
+      
+      <div className="flex justify-center gap-4 mb-8">
+        <div className="bg-white p-4 rounded shadow-md">
+          <p className="font-bold text-gray-600 mb-2">Select Litmus Paper:</p>
+          <div className="flex gap-4">
+            <button 
+              onClick={() => { setLitmusColor('red'); setResult(null); setActiveTest(null); }}
+              className={`w-24 h-8 bg-red-400 border-2 ${litmusColor === 'red' ? 'border-black ring-2 ring-red-200' : 'border-transparent'} rounded transform hover:scale-105`}
+            >
+              Red Strip
+            </button>
+            <button 
+               onClick={() => { setLitmusColor('blue'); setResult(null); setActiveTest(null); }}
+              className={`w-24 h-8 bg-blue-400 border-2 ${litmusColor === 'blue' ? 'border-black ring-2 ring-blue-200' : 'border-transparent'} rounded transform hover:scale-105`}
+            >
+              Blue Strip
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-12">
+        {/* Acidic Oxide Container */}
+        <div className="bg-red-50 p-6 rounded-xl border border-red-100 flex flex-col items-center">
+          <h3 className="text-xl font-bold text-red-800 mb-2">Sulphur Dioxide (SO₂) Solution</h3>
+          <p className="text-xs text-red-600 mb-8">Non-metallic Oxide (Acidic)</p>
+          
+          <div className="relative">
+            <Beaker size={120} className="text-red-300" />
+            <div className="absolute bottom-0 left-2 right-2 h-20 bg-red-100 opacity-60 rounded-b-full"></div>
+            
+            {/* Paper Animation */}
+            {activeTest === 'acid' && (
+              <div className="absolute -top-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <div className={`w-4 h-20 ${litmusColor === 'red' ? 'bg-red-400' : 'bg-blue-400'} border border-gray-300 relative overflow-hidden`}>
+                  {result === 'changed' && (
+                    <div className="absolute bottom-0 left-0 right-0 h-10 bg-red-400 transition-all duration-1000"></div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <button 
+            onClick={() => handleTest('acid')}
+            className="mt-6 bg-red-600 text-white px-6 py-2 rounded-full hover:bg-red-700 transition"
+          >
+            Dip {litmusColor === 'red' ? 'Red' : 'Blue'} Litmus
+          </button>
+          
+          {activeTest === 'acid' && result && (
+            <div className="mt-4 text-center font-bold min-h-[3rem]">
+              {result === 'changed' 
+                ? <span className="text-red-600">Turns RED! (Acidic)</span> 
+                : <span className="text-gray-500">No Change (Remains {litmusColor})</span>}
+            </div>
+          )}
+        </div>
+
+        {/* Basic Oxide Container */}
+        <div className="bg-blue-50 p-6 rounded-xl border border-blue-100 flex flex-col items-center">
+          <h3 className="text-xl font-bold text-blue-800 mb-2">Magnesium Oxide (MgO) Solution</h3>
+          <p className="text-xs text-blue-600 mb-8">Metallic Oxide (Basic)</p>
+          
+          <div className="relative">
+            <Beaker size={120} className="text-blue-300" />
+            <div className="absolute bottom-0 left-2 right-2 h-20 bg-blue-100 opacity-60 rounded-b-full"></div>
+            
+            {/* Paper Animation */}
+            {activeTest === 'base' && (
+              <div className="absolute -top-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <div className={`w-4 h-20 ${litmusColor === 'red' ? 'bg-red-400' : 'bg-blue-400'} border border-gray-300 relative overflow-hidden`}>
+                   {result === 'changed' && (
+                    <div className="absolute bottom-0 left-0 right-0 h-10 bg-blue-400 transition-all duration-1000"></div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+
+           <button 
+            onClick={() => handleTest('base')}
+            className="mt-6 bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition"
+          >
+            Dip {litmusColor === 'red' ? 'Red' : 'Blue'} Litmus
+          </button>
+
+          {activeTest === 'base' && result && (
+            <div className="mt-4 text-center font-bold min-h-[3rem]">
+              {result === 'changed' 
+                ? <span className="text-blue-600">Turns BLUE! (Basic)</span> 
+                : <span className="text-gray-500">No Change (Remains {litmusColor})</span>}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- COMPONENT: QUIZ ---
+const QuizSection = () => {
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [score, setScore] = useState(0);
+  const [showResult, setShowResult] = useState(false);
+  const [selectedOption, setSelectedOption] = useState(null);
+
+  const questions = [
+    {
+      q: "When crystals of copper carbonate are heated strongly, the colour changes from green to:",
+      options: ["White", "Blue", "Black", "Red"],
+      correct: 2 // Black (CuO)
+    },
+    {
+      q: "The reaction between Lead Nitrate and Potassium Iodide is an example of:",
+      options: ["Decomposition", "Combination", "Double Displacement", "Neutralization"],
+      correct: 2 // Double Displacement (Precipitation)
+    },
+    {
+      q: "Magnesium burns with a:",
+      options: ["Blue flame", "Dazzling white flame", "Red flame", "Yellow flame"],
+      correct: 1
+    },
+    {
+      q: "Which gas is evolved when metals react with dilute acids?",
+      options: ["Oxygen", "Nitrogen", "Hydrogen", "Carbon Dioxide"],
+      correct: 2
+    },
+    {
+      q: "Carbon Dioxide turns blue litmus:",
+      options: ["Red", "Green", "Colorless", "Purple"],
+      correct: 0
+    }
+  ];
+
+  const handleAnswer = (index) => {
+    setSelectedOption(index);
+    if (index === questions[currentQuestion].correct) {
+      setScore(score + 1);
+    }
+    
+    setTimeout(() => {
+      if (currentQuestion < questions.length - 1) {
+        setCurrentQuestion(currentQuestion + 1);
+        setSelectedOption(null);
+      } else {
+        setShowResult(true);
+      }
+    }, 1000);
+  };
+
+  const restartQuiz = () => {
+    setScore(0);
+    setCurrentQuestion(0);
+    setShowResult(false);
+    setSelectedOption(null);
+  };
+
+  return (
+    <div className="max-w-2xl mx-auto p-6">
+      <h2 className="text-3xl font-bold text-center text-indigo-900 mb-8">Chapter Quiz</h2>
+      
+      {showResult ? (
+        <div className="bg-white p-8 rounded-xl shadow-lg text-center animate-fadeIn">
+          <div className="mb-4">
+            {score > 3 ? <CheckCircle size={64} className="text-green-500 mx-auto" /> : <BookOpen size={64} className="text-yellow-500 mx-auto" />}
+          </div>
+          <h3 className="text-2xl font-bold mb-2">Quiz Completed!</h3>
+          <p className="text-xl text-gray-700 mb-6">You scored <span className="font-bold text-indigo-600">{score}</span> out of {questions.length}</p>
+          <p className="mb-8 text-gray-500">
+            {score === 5 ? "Excellent! You are a Chemistry Wizard!" : "Good job! Review the notes to get a perfect score."}
+          </p>
+          <button 
+            onClick={restartQuiz}
+            className="bg-indigo-600 text-white px-8 py-3 rounded-full hover:bg-indigo-700 transition shadow-lg"
+          >
+            Try Again
+          </button>
+        </div>
+      ) : (
+        <div className="bg-white p-6 rounded-xl shadow-lg">
+          <div className="flex justify-between items-center mb-6 text-sm text-gray-500">
+            <span>Question {currentQuestion + 1}/{questions.length}</span>
+            <span>Score: {score}</span>
+          </div>
+          
+          <h3 className="text-xl font-bold text-gray-800 mb-6 h-16">{questions[currentQuestion].q}</h3>
+          
+          <div className="space-y-3">
+            {questions[currentQuestion].options.map((option, index) => (
+              <button
+                key={index}
+                disabled={selectedOption !== null}
+                onClick={() => handleAnswer(index)}
+                className={`w-full text-left p-4 rounded-lg border-2 transition-all ${
+                  selectedOption === null 
+                    ? 'border-gray-200 hover:border-indigo-400 hover:bg-indigo-50' 
+                    : selectedOption === index 
+                      ? index === questions[currentQuestion].correct 
+                        ? 'bg-green-100 border-green-500 text-green-800' 
+                        : 'bg-red-100 border-red-500 text-red-800'
+                      : index === questions[currentQuestion].correct
+                        ? 'bg-green-100 border-green-500 text-green-800'
+                        : 'border-gray-100 opacity-50'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span>{option}</span>
+                  {selectedOption !== null && index === questions[currentQuestion].correct && <CheckCircle size={20} className="text-green-600"/>}
+                  {selectedOption === index && index !== questions[currentQuestion].correct && <XCircle size={20} className="text-red-600"/>}
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// --- MAIN APP COMPONENT ---
+const ChemicalReactionsApp = () => {
+  const [activeTab, setActiveTab] = useState('intro');
+
+  return (
+    <div className="min-h-screen bg-gray-50 font-sans text-gray-900 pb-20">
+      <Navigation activeTab={activeTab} setActiveTab={setActiveTab} />
+      
+      <main className="container mx-auto mt-6">
+        {activeTab === 'intro' && <IntroSection />}
+        {activeTab === 'types' && <ReactionTypes />}
+        {activeTab === 'lab' && <VirtualLab />}
+        {activeTab === 'oxides' && <OxidesLab />}
+        {activeTab === 'quiz' && <QuizSection />}
+      </main>
+
+      <footer className="text-center text-gray-400 text-sm py-8 mt-12 border-t">
+        <p>Created for Class 8 ICSE • Chemical Reactions Chapter</p>
+      </footer>
+    </div>
+  );
+};
+
+export default ChemicalReactionsApp;
